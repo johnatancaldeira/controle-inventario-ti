@@ -1,0 +1,11 @@
+@model Equipamento
+@{
+    ViewData["Title"] = "Excluir equipamento";
+}
+<h1>Excluir equipamento?</h1>
+<p class="text-danger">Tem certeza de que deseja excluir <strong>@Model.Patrimonio — @Model.Marca @Model.Modelo</strong>? O histórico de manutenções dele também será excluído.</p>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="Excluir" class="btn btn-danger" />
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>

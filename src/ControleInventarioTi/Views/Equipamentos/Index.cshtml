@@ -1,0 +1,52 @@
+@model IEnumerable<Equipamento>
+@{
+    ViewData["Title"] = "Equipamentos";
+}
+<h1>Equipamentos</h1>
+<p><a class="btn btn-primary" asp-action="Create">Novo equipamento</a></p>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="busca" value="@ViewBag.Busca" class="form-control" placeholder="Buscar por patrimônio, marca, modelo ou série..." />
+    </div>
+    <div class="col-md-2">
+        <select name="status" class="form-select" asp-items="Html.GetEnumSelectList<StatusEquipamento>()">
+            <option value="">Todos os status</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="tipo" class="form-select" asp-items="Html.GetEnumSelectList<TipoEquipamento>()">
+            <option value="">Todos os tipos</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select name="setorId" class="form-select" asp-items="ViewBag.Setores">
+            <option value="">Todos os setores</option>
+        </select>
+    </div>
+    <div class="col-md-2"><button type="submit" class="btn btn-outline-primary w-100">Filtrar</button></div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Patrimônio</th><th>Tipo</th><th>Marca / Modelo</th><th>Status</th><th>Setor</th><th>Responsável</th><th></th></tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Patrimonio</td>
+            <td>@item.Tipo</td>
+            <td>@item.Marca @item.Modelo</td>
+            <td>@item.Status</td>
+            <td>@item.Setor?.Nome</td>
+            <td>@item.Responsavel?.Nome</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+@model IEnumerable<Setor>
+@{ ViewData["Title"] = "Setores"; }
+<h1>Setores</h1>
+<p><a class="btn btn-primary" asp-action="Create">Novo setor</a></p>
+<table class="table table-striped">
+<thead><tr><th>Nome</th><th>Localização</th><th></th></tr></thead>
+<tbody>
+@foreach (var s in Model) {
+<tr><td>@s.Nome</td><td>@s.Localizacao</td>
+<td><a asp-action="Edit" asp-route-id="@s.Id">Editar</a> | <a asp-action="Delete" asp-route-id="@s.Id">Excluir</a></td></tr>
+}
+</tbody></table>

@@ -1,0 +1,5 @@
+@model Manutencao
+@{ ViewData["Title"] = "Excluir manutenção"; }
+<h1>Excluir manutenção?</h1>
+<p class="text-danger">Tem certeza de que deseja excluir a manutenção de <strong>@Model.Equipamento?.Patrimonio</strong> em @Model.Data.ToString("dd/MM/yyyy") — @Model.Descricao?</p>
+<form asp-action="Delete"><input type="hidden" asp-for="Id" /><input type="submit" value="Excluir" class="btn btn-danger" /> <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a></form>

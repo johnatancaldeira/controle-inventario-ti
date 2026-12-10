@@ -1,0 +1,60 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="display-6 mb-3">Dashboard do inventário</h1>
+<p class="text-muted">Visão geral dos equipamentos de TI cadastrados.</p>
+
+<div class="row mb-4">
+    <div class="col-md-3 mb-2"><div class="card text-bg-primary"><div class="card-body"><h5 class="card-title">Total</h5><p class="card-text display-6">@Model.Total</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-success"><div class="card-body"><h5 class="card-title">Em uso</h5><p class="card-text display-6">@Model.EmUso</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-warning"><div class="card-body"><h5 class="card-title">Em manutenção</h5><p class="card-text display-6">@Model.EmManutencao</p></div></div></div>
+    <div class="col-md-3 mb-2"><div class="card text-bg-secondary"><div class="card-body"><h5 class="card-title">Disponíveis</h5><p class="card-text display-6">@Model.Disponiveis</p></div></div></div>
+</div>
+
+<p>
+    <strong>Baixados:</strong> @Model.Baixados &nbsp;|&nbsp;
+    <strong>Setores:</strong> @Model.TotalSetores &nbsp;|&nbsp;
+    <strong>Usuários:</strong> @Model.TotalUsuarios
+</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <h2 class="h5">Últimos equipamentos</h2>
+        <table class="table table-striped">
+            <thead><tr><th>Patrimônio</th><th>Tipo</th><th>Status</th></tr></thead>
+            <tbody>
+            @foreach (var e in Model.UltimosEquipamentos)
+            {
+                <tr>
+                    <td><a asp-controller="Equipamentos" asp-action="Details" asp-route-id="@e.Id">@e.Patrimonio</a></td>
+                    <td>@e.Tipo</td>
+                    <td>@e.Status</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <h2 class="h5">Últimas manutenções</h2>
+        <table class="table table-striped">
+            <thead><tr><th>Data</th><th>Equipamento</th><th>Descrição</th></tr></thead>
+            <tbody>
+            @foreach (var m in Model.UltimasManutencoes)
+            {
+                <tr>
+                    <td>@m.Data.ToString("dd/MM/yyyy")</td>
+                    <td>@m.Equipamento?.Patrimonio</td>
+                    <td>@m.Descricao</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<p>
+    <a class="btn btn-primary" asp-controller="Equipamentos" asp-action="Create">Cadastrar equipamento</a>
+    <a class="btn btn-outline-secondary" asp-controller="Equipamentos" asp-action="Index">Ver todos os equipamentos</a>
+</p>

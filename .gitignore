@@ -1,0 +1,31 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+.vs/
+*.db
+*.db-shm
+*.db-wal
+inventario.db
+
+# Build
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/

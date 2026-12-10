@@ -1,0 +1,12 @@
+@model IEnumerable<Manutencao>
+@{ ViewData["Title"] = "Manutenções"; }
+<h1>Manutenções</h1>
+<p><a class="btn btn-primary" asp-action="Create">Registrar manutenção</a></p>
+<table class="table table-striped">
+<thead><tr><th>Data</th><th>Equipamento</th><th>Tipo</th><th>Descrição</th><th>Responsável</th><th>Custo</th><th></th></tr></thead>
+<tbody>
+@foreach (var m in Model) {
+<tr><td>@m.Data.ToString("dd/MM/yyyy")</td><td>@m.Equipamento?.Patrimonio</td><td>@m.Tipo</td><td>@m.Descricao</td><td>@m.Responsavel</td><td>@m.Custo?.ToString("C")</td>
+<td><a asp-action="Delete" asp-route-id="@m.Id">Excluir</a></td></tr>
+}
+</tbody></table>
