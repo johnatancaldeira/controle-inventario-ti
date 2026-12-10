@@ -1,0 +1,54 @@
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Start app
+        run: |
+          dotnet run --project src/ControleInventarioTi --urls http://localhost:5000 &
+          echo $! > app.pid
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:5000/ > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -sf http://localhost:5000/ > /dev/null
+
+      - name: Take screenshots
+        run: node scripts/screenshot.mjs
+
+      - name: Stop app
+        if: always()
+        run: kill $(cat app.pid) || true
+
+      - name: Commit screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/dashboard.png docs/equipamentos.png
+          git diff --cached --quiet || git commit -m "Adiciona prints do sistema (dashboard e equipamentos)"
+          git push
