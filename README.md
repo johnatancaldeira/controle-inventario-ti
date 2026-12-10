@@ -1,5 +1,7 @@
 # Controle de Inventário de TI
 
+[![.NET](https://github.com/johnatancaldeira/controle-inventario-ti/actions/workflows/dotnet.yml/badge.svg)](https://github.com/johnatancaldeira/controle-inventario-ti/actions/workflows/dotnet.yml)
+
 Aplicação web em **ASP.NET Core MVC (.NET 8)** para controlar o inventário de
 equipamentos de TI de uma instituição: computadores, notebooks, impressoras,
 monitores e periféricos, com setores, responsáveis e histórico de manutenções.
