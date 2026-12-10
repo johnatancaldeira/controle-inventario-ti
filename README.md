@@ -53,7 +53,7 @@ Pré-requisitos: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```bash
 # 1. Clone o repositório
-git clone https://github.com/JohnMMI/controle-inventario-ti.git
+git clone https://github.com/johnatancaldeira/controle-inventario-ti.git
 cd controle-inventario-ti
 
 # 2. Rode a aplicação (o banco inventario.db é criado automaticamente)
