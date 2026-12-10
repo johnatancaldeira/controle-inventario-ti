@@ -31,6 +31,7 @@ Desenvolvimento de Sistemas (Estácio).
     status, setor, responsável e data de aquisição.
   - Busca por patrimônio, marca, modelo ou número de série.
   - Filtros por status, tipo e setor.
+  - Exportação da lista para CSV (`/Equipamentos/ExportarCsv`), respeitando os filtros aplicados — pronto para abrir no Excel.
   - Edição, exclusão e página de detalhes com o histórico de manutenções.
 - **Manutenções** (`/Manutencoes`)
   - Registro de manutenção preventiva ou corretiva por equipamento, com
@@ -121,7 +122,6 @@ controle-inventario-ti/
 ## Próximos passos
 
 - [ ] Autenticação de usuários (login) para restringir o acesso
-- [ ] Exportar o inventário para Excel/CSV
 - [ ] Relatório de equipamentos por setor e de manutenções por período
 - [ ] Upload de foto/nota fiscal por equipamento
 - [ ] Paginação na lista de equipamentos

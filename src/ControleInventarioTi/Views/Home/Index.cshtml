@@ -29,8 +29,8 @@
             {
                 <tr>
                     <td><a asp-controller="Equipamentos" asp-action="Details" asp-route-id="@e.Id">@e.Patrimonio</a></td>
-                    <td>@e.Tipo</td>
-                    <td>@e.Status</td>
+                    <td>@e.Tipo.NomeAmigavel()</td>
+                    <td>@e.Status.NomeAmigavel()</td>
                 </tr>
             }
             </tbody>

@@ -1,4 +1,6 @@
+using System.Text;
 using ControleInventarioTi.Data;
+using ControleInventarioTi.Extensions;
 using ControleInventarioTi.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -18,6 +20,63 @@ public class EquipamentosController : Controller
     // GET: /Equipamentos?busca=PAT-0001&status=EmUso&tipo=Notebook&setorId=1
     public async Task<IActionResult> Index(string? busca, StatusEquipamento? status, TipoEquipamento? tipo, int? setorId)
     {
+        var query = AplicarFiltros(busca, status, tipo, setorId);
+
+        ViewBag.Busca = busca;
+        ViewBag.Status = status;
+        ViewBag.Tipo = tipo;
+        ViewBag.SetorId = setorId;
+        ViewBag.Setores = new SelectList(await _context.Setores.OrderBy(s => s.Nome).ToListAsync(), "Id", "Nome", setorId);
+
+        return View(await query.OrderBy(e => e.Patrimonio).ToListAsync());
+    }
+
+    // GET: /Equipamentos/ExportarCsv?busca=...&status=...&tipo=...&setorId=...
+    // Baixa a lista de equipamentos (com os mesmos filtros da tela) em CSV.
+    // Separador ";" e BOM UTF-8 para o Excel abrir os acentos corretamente.
+    public async Task<IActionResult> ExportarCsv(string? busca, StatusEquipamento? status, TipoEquipamento? tipo, int? setorId)
+    {
+        var equipamentos = await AplicarFiltros(busca, status, tipo, setorId)
+            .OrderBy(e => e.Patrimonio)
+            .ToListAsync();
+
+        var linhas = new List<string>
+        {
+            "Patrimônio;Tipo;Marca;Modelo;Número de série;Status;Setor;Responsável;Data de aquisição"
+        };
+        foreach (var e in equipamentos)
+        {
+            linhas.Add(string.Join(";", new[]
+            {
+                EscaparCsv(e.Patrimonio),
+                EscaparCsv(e.Tipo.NomeAmigavel()),
+                EscaparCsv(e.Marca),
+                EscaparCsv(e.Modelo),
+                EscaparCsv(e.NumeroSerie ?? string.Empty),
+                EscaparCsv(e.Status.NomeAmigavel()),
+                EscaparCsv(e.Setor?.Nome ?? string.Empty),
+                EscaparCsv(e.Responsavel?.Nome ?? string.Empty),
+                EscaparCsv(e.DataAquisicao?.ToString("dd/MM/yyyy") ?? string.Empty)
+            }));
+        }
+
+        // GetBytes não inclui o BOM: ele precisa ser prefixado manualmente.
+        var utf8ComBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true);
+        var bytes = utf8ComBom.GetPreamble()
+            .Concat(utf8ComBom.GetBytes(string.Join(Environment.NewLine, linhas) + Environment.NewLine))
+            .ToArray();
+        return File(bytes, "text/csv; charset=utf-8", "inventario-equipamentos.csv");
+    }
+
+    private static string EscaparCsv(string valor)
+    {
+        if (valor.Contains(';') || valor.Contains('"') || valor.Contains('\n') || valor.Contains('\r'))
+            return "\"" + valor.Replace("\"", "\"\"") + "\"";
+        return valor;
+    }
+
+    private IQueryable<Equipamento> AplicarFiltros(string? busca, StatusEquipamento? status, TipoEquipamento? tipo, int? setorId)
+    {
         var query = _context.Equipamentos
             .Include(e => e.Setor)
             .Include(e => e.Responsavel)
@@ -35,13 +94,7 @@ public class EquipamentosController : Controller
         if (tipo.HasValue) query = query.Where(e => e.Tipo == tipo.Value);
         if (setorId.HasValue) query = query.Where(e => e.SetorId == setorId.Value);
 
-        ViewBag.Busca = busca;
-        ViewBag.Status = status;
-        ViewBag.Tipo = tipo;
-        ViewBag.SetorId = setorId;
-        ViewBag.Setores = new SelectList(await _context.Setores.OrderBy(s => s.Nome).ToListAsync(), "Id", "Nome", setorId);
-
-        return View(await query.OrderBy(e => e.Patrimonio).ToListAsync());
+        return query;
     }
 
     public async Task<IActionResult> Details(int? id)

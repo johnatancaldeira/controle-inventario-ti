@@ -3,7 +3,10 @@
     ViewData["Title"] = "Equipamentos";
 }
 <h1>Equipamentos</h1>
-<p><a class="btn btn-primary" asp-action="Create">Novo equipamento</a></p>
+<p>
+    <a class="btn btn-primary" asp-action="Create">Novo equipamento</a>
+    <a class="btn btn-outline-success" asp-action="ExportarCsv" asp-route-busca="@ViewBag.Busca" asp-route-status="@ViewBag.Status" asp-route-tipo="@ViewBag.Tipo" asp-route-setorId="@ViewBag.SetorId">Exportar CSV</a>
+</p>
 
 <form method="get" class="row g-2 mb-3">
     <div class="col-md-4">
@@ -36,9 +39,9 @@
     {
         <tr>
             <td>@item.Patrimonio</td>
-            <td>@item.Tipo</td>
+            <td>@item.Tipo.NomeAmigavel()</td>
             <td>@item.Marca @item.Modelo</td>
-            <td>@item.Status</td>
+            <td>@item.Status.NomeAmigavel()</td>
             <td>@item.Setor?.Nome</td>
             <td>@item.Responsavel?.Nome</td>
             <td>
