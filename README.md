@@ -6,9 +6,15 @@ Aplicação web em **ASP.NET Core MVC (.NET 8)** para controlar o inventário de
 equipamentos de TI de uma instituição: computadores, notebooks, impressoras,
 monitores e periféricos, com setores, responsáveis e histórico de manutenções.
 
-Projeto de portfólio de **Johnatan Souza** — estagiário de TI na Secretaria
-Municipal de Educação de Nova Iguaçu (SEMED), estudante de Análise e
-Desenvolvimento de Sistemas (Estácio).
+Projeto pessoal de portfólio de **Johnatan Souza**, estudante de Análise e
+Desenvolvimento de Sistemas na Estácio e estagiário de TI na Prefeitura de
+Nova Iguaçu, com atuação na Secretaria Municipal de Educação (SEMED).
+O projeto é inspirado na rotina de suporte de TI e **não é um sistema oficial
+da Prefeitura nem da SEMED**.
+
+## Demonstração rápida
+
+![Cadastro de um notebook fictício e registro de manutenção preventiva no histórico do equipamento](docs/demo-inventario.gif)
 
 > ⚠️ **Dados de exemplo:** ao rodar pela primeira vez, o banco é populado com
 > dados **fictícios** (setores, usuários e patrimônios de exemplo, marcados
